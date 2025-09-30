@@ -1,0 +1,97 @@
+<div class="habits-container">
+  <div class="habits-header">
+    <h1 class="page-title">Habits</h1>
+    <p class="page-subtitle">Track your daily wellness habits and build healthy routines</p>
+    <button mat-raised-button color="primary" (click)="openAddHabitDialog()" class="add-habit-btn">
+      <mat-icon>add</mat-icon>
+      Add New Habit
+    </button>
+  </div>
+
+  <!-- Habits List -->
+  <div class="habits-content" *ngIf="habits.length > 0; else noHabits">
+    <div class="habits-grid">
+      <mat-card *ngFor="let habit of habits; trackBy: trackByHabitId" class="habit-card" 
+                [class.completed]="habit.completed">
+        
+        <mat-card-header>
+          <mat-icon mat-card-avatar [class.completed-icon]="habit.completed">{{ habit.icon }}</mat-icon>
+          <mat-card-title>{{ habit.name }}</mat-card-title>
+          <mat-card-subtitle>{{ habit.goal }} • {{ habit.frequency }}</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="habit-status">
+            <mat-checkbox 
+              [checked]="habit.completed" 
+              (change)="toggleHabit(habit)"
+              [color]="'primary'"
+              class="habit-checkbox">
+              {{ habit.completed ? 'Completed today!' : 'Mark as complete' }}
+            </mat-checkbox>
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions align="end">
+          <button mat-icon-button color="primary" (click)="editHabit(habit)" matTooltip="Edit habit">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteHabit(habit)" matTooltip="Delete habit">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-card-actions>
+
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <ng-template #noHabits>
+    <div class="empty-state">
+      <mat-icon class="empty-icon">track_changes</mat-icon>
+      <h2>No habits yet</h2>
+      <p>Start building healthy habits by adding your first one!</p>
+      <button mat-raised-button color="primary" (click)="openAddHabitDialog()">
+        <mat-icon>add</mat-icon>
+        Add Your First Habit
+      </button>
+    </div>
+  </ng-template>
+
+  <!-- Today's Progress Summary -->
+  <mat-card class="progress-summary" *ngIf="habits.length > 0">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="summary-icon">analytics</mat-icon>
+      <mat-card-title>Today's Progress</mat-card-title>
+      <mat-card-subtitle>Keep up the great work!</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="progress-stats">
+        <div class="stat">
+          <span class="stat-number">{{ getCompletedHabitsCount() }}</span>
+          <span class="stat-label">Completed</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">{{ habits.length }}</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">{{ getCompletionPercentage() }}%</span>
+          <span class="stat-label">Success Rate</span>
+        </div>
+      </div>
+      <mat-progress-bar 
+        mode="determinate" 
+        [value]="getCompletionPercentage()"
+        class="progress-bar">
+      </mat-progress-bar>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading your habits...</p>
+  </div>
+
+</div>

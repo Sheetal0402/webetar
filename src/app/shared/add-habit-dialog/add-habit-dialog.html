@@ -1,0 +1,75 @@
+<div class="add-habit-dialog">
+  <h2 mat-dialog-title>
+    <mat-icon class="dialog-icon">add_circle</mat-icon>
+    {{ isEditing ? 'Edit Habit' : 'Add New Habit' }}
+  </h2>
+
+  <mat-dialog-content>
+    <form [formGroup]="habitForm" class="habit-form">
+      
+      <!-- Habit Name -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Habit Name</mat-label>
+        <input matInput formControlName="name" placeholder="e.g., Drink water, Exercise, Read">
+        <mat-error *ngIf="habitForm.get('name')?.hasError('required')">
+          Habit name is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Goal -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Goal</mat-label>
+        <input matInput formControlName="goal" placeholder="e.g., 8 glasses, 30 minutes, 20 pages">
+        <mat-error *ngIf="habitForm.get('goal')?.hasError('required')">
+          Goal is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Frequency -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Frequency</mat-label>
+        <mat-select formControlName="frequency">
+          <mat-option value="Daily">Daily</mat-option>
+          <mat-option value="Weekly">Weekly</mat-option>
+          <mat-option value="Weekdays">Weekdays</mat-option>
+          <mat-option value="Weekends">Weekends</mat-option>
+        </mat-select>
+        <mat-error *ngIf="habitForm.get('frequency')?.hasError('required')">
+          Frequency is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Icon Selection -->
+      <div class="icon-selection">
+        <label class="icon-label">Choose an Icon</label>
+        <div class="icons-grid">
+          <button 
+            *ngFor="let iconOption of iconOptions" 
+            type="button"
+            mat-icon-button 
+            [class.selected]="habitForm.get('icon')?.value === iconOption.value"
+            (click)="selectIcon(iconOption.value)"
+            [matTooltip]="iconOption.label">
+            <mat-icon>{{ iconOption.value }}</mat-icon>
+          </button>
+        </div>
+        <mat-error *ngIf="habitForm.get('icon')?.hasError('required')" class="icon-error">
+          Please select an icon
+        </mat-error>
+      </div>
+
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button 
+      mat-raised-button 
+      color="primary" 
+      (click)="onSave()" 
+      [disabled]="habitForm.invalid || isLoading">
+      <mat-spinner *ngIf="isLoading" diameter="16" class="spinner"></mat-spinner>
+      {{ isLoading ? 'Saving...' : (isEditing ? 'Update' : 'Add Habit') }}
+    </button>
+  </mat-dialog-actions>
+</div>

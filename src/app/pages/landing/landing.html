@@ -1,0 +1,73 @@
+<div class="landing-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Start Your Wellness Journey</h1>
+      <p class="hero-subtitle">
+        Transform your daily habits and track your progress towards a healthier, happier you.
+      </p>
+      <button mat-raised-button color="primary" class="cta-button" (click)="navigateToLogin()">
+        Get Started
+      </button>
+    </div>
+    <div class="hero-image">
+      <mat-icon class="hero-icon">spa</mat-icon>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <h2 class="section-title">Why Choose WellTrack?</h2>
+      <div class="features-grid">
+        
+        <mat-card class="feature-card">
+          <mat-card-header>
+            <mat-icon mat-card-avatar color="primary">track_changes</mat-icon>
+            <mat-card-title>Track Habits</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>Build lasting habits with our intuitive tracking system. Set goals, monitor progress, and celebrate achievements.</p>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="feature-card">
+          <mat-card-header>
+            <mat-icon mat-card-avatar color="primary">psychology</mat-icon>
+            <mat-card-title>Journal Moods</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>Express your thoughts and emotions with our mood journaling feature. Reflect on your mental well-being daily.</p>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="feature-card">
+          <mat-card-header>
+            <mat-icon mat-card-avatar color="primary">insights</mat-icon>
+            <mat-card-title>See Progress</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>Visualize your wellness journey with detailed charts and analytics. Track trends and identify patterns.</p>
+          </mat-card-content>
+        </mat-card>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action Section -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Transform Your Life?</h2>
+      <p>Join thousands of users who have already started their wellness journey with WellTrack.</p>
+      <div class="cta-buttons">
+        <button mat-raised-button color="primary" (click)="navigateToLogin()">
+          Sign Up Now
+        </button>
+        <button mat-stroked-button color="primary" (click)="navigateToLogin()">
+          Learn More
+        </button>
+      </div>
+    </div>
+  </section>
+</div>

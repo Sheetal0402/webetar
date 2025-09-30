@@ -1,0 +1,82 @@
+<div class="dashboard-container">
+  
+  <!-- Sidenav Container -->
+  <mat-sidenav-container class="sidenav-container">
+    
+    <!-- Sidenav -->
+    <mat-sidenav #sidenav mode="side" opened="true" class="sidenav">
+      <div class="sidenav-header">
+        <mat-icon class="logo-icon">spa</mat-icon>
+        <span class="logo-text">WellTrack</span>
+      </div>
+      
+      <mat-nav-list class="nav-list">
+        <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+          <mat-icon matListItemIcon>dashboard</mat-icon>
+          <span matListItemTitle>Dashboard</span>
+        </a>
+        
+        <a mat-list-item routerLink="/dashboard/habits" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>track_changes</mat-icon>
+          <span matListItemTitle>Habits</span>
+        </a>
+        
+        <a mat-list-item routerLink="/dashboard/journal" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>psychology</mat-icon>
+          <span matListItemTitle>Journal</span>
+        </a>
+        
+        <a mat-list-item routerLink="/dashboard/progress" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>insights</mat-icon>
+          <span matListItemTitle>Progress</span>
+        </a>
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <!-- Main Content -->
+    <mat-sidenav-content class="main-content">
+      
+      <!-- Toolbar -->
+      <mat-toolbar color="primary" class="toolbar">
+        <button mat-icon-button (click)="sidenav.toggle()" class="menu-button">
+          <mat-icon>menu</mat-icon>
+        </button>
+        
+        <span class="spacer"></span>
+        
+        <!-- User Info -->
+        <div class="user-info" *ngIf="currentUser">
+          <img [src]="currentUser.profilePic" [alt]="currentUser.name" class="profile-pic" 
+               (error)="onImageError($event)">
+          <span class="user-name">{{ currentUser.name }}</span>
+          
+          <button mat-icon-button [matMenuTriggerFor]="userMenu" class="user-menu-button">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          
+          <mat-menu #userMenu="matMenu">
+            <button mat-menu-item>
+              <mat-icon>person</mat-icon>
+              <span>Profile</span>
+            </button>
+            <button mat-menu-item>
+              <mat-icon>settings</mat-icon>
+              <span>Settings</span>
+            </button>
+            <mat-divider></mat-divider>
+            <button mat-menu-item (click)="logout()">
+              <mat-icon>logout</mat-icon>
+              <span>Logout</span>
+            </button>
+          </mat-menu>
+        </div>
+      </mat-toolbar>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <router-outlet></router-outlet>
+      </div>
+
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

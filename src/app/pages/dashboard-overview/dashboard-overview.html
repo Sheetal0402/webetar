@@ -1,0 +1,132 @@
+<div class="dashboard-overview">
+  <div class="dashboard-header">
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-subtitle">Welcome back! Here's your wellness summary for {{ stats?.date }}</p>
+  </div>
+
+  <div class="stats-grid" *ngIf="stats">
+    
+    <!-- Water Intake Card -->
+    <mat-card class="stat-card water-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="stat-icon">local_drink</mat-icon>
+        <mat-card-title>Water Intake</mat-card-title>
+        <mat-card-subtitle>Stay hydrated</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-value">
+          {{ stats.waterIntake.current }}/{{ stats.waterIntake.goal }}
+          <span class="unit">{{ stats.waterIntake.unit }}</span>
+        </div>
+        <mat-progress-bar 
+          mode="determinate" 
+          [value]="getProgressPercentage(stats.waterIntake.current, stats.waterIntake.goal)"
+          class="progress-bar">
+        </mat-progress-bar>
+        <div class="progress-text">
+          {{ getProgressPercentage(stats.waterIntake.current, stats.waterIntake.goal) }}% of daily goal
+        </div>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-stroked-button color="primary" (click)="addWater()">
+          <mat-icon>add</mat-icon>
+          Add Glass
+        </button>
+      </mat-card-actions>
+    </mat-card>
+
+    <!-- Meditation Card -->
+    <mat-card class="stat-card meditation-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="stat-icon">self_improvement</mat-icon>
+        <mat-card-title>Meditation</mat-card-title>
+        <mat-card-subtitle>Find your inner peace</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-value">
+          {{ stats.meditation.current }}/{{ stats.meditation.goal }}
+          <span class="unit">{{ stats.meditation.unit }}</span>
+        </div>
+        <mat-progress-bar 
+          mode="determinate" 
+          [value]="getProgressPercentage(stats.meditation.current, stats.meditation.goal)"
+          class="progress-bar">
+        </mat-progress-bar>
+        <div class="progress-text">
+          {{ getProgressPercentage(stats.meditation.current, stats.meditation.goal) }}% of daily goal
+        </div>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-stroked-button color="primary" (click)="startMeditation()">
+          <mat-icon>play_arrow</mat-icon>
+          Start Session
+        </button>
+      </mat-card-actions>
+    </mat-card>
+
+    <!-- Sleep Card -->
+    <mat-card class="stat-card sleep-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="stat-icon">bedtime</mat-icon>
+        <mat-card-title>Sleep</mat-card-title>
+        <mat-card-subtitle>Rest well</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-value">
+          {{ stats.sleep.current }}
+          <span class="unit">{{ stats.sleep.unit }}</span>
+        </div>
+        <div class="sleep-quality">
+          <mat-icon class="quality-icon">{{ getSleepQualityIcon() }}</mat-icon>
+          <span class="quality-text">{{ getSleepQuality() }}</span>
+        </div>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-stroked-button color="primary" (click)="logSleep()">
+          <mat-icon>edit</mat-icon>
+          Update Sleep
+        </button>
+      </mat-card-actions>
+    </mat-card>
+
+  </div>
+
+  <!-- Quick Actions Section -->
+  <div class="quick-actions-section">
+    <h2 class="section-title">Quick Actions</h2>
+    <div class="actions-grid">
+      
+      <mat-card class="action-card" (click)="navigateToHabits()">
+        <mat-card-content>
+          <mat-icon class="action-icon">track_changes</mat-icon>
+          <h3>Track Habits</h3>
+          <p>Update your daily habits</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="action-card" (click)="navigateToJournal()">
+        <mat-card-content>
+          <mat-icon class="action-icon">psychology</mat-icon>
+          <h3>Mood Journal</h3>
+          <p>Record your feelings</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="action-card" (click)="navigateToProgress()">
+        <mat-card-content>
+          <mat-icon class="action-icon">insights</mat-icon>
+          <h3>View Progress</h3>
+          <p>See your achievements</p>
+        </mat-card-content>
+      </mat-card>
+
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="!stats" class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading your wellness data...</p>
+  </div>
+
+</div>

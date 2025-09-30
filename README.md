@@ -1,6 +1,85 @@
-# Webetar
+# WellTrack - Wellness App Demo
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.3.
+A professional wellness tracking application built with Angular 17+ and Angular Material for an internship project demo. This is a **UI-only** application with mock data (no real backend integration).
+
+## Features
+
+### 🏠 Landing Page
+- Hero banner with wellness theme
+- Feature highlights (Track Habits, Journal Moods, See Progress)
+- Call-to-action buttons leading to authentication
+
+### 🔐 Authentication
+- Login/Signup forms with reactive validation
+- Email and password fields with proper validation
+- "Continue as Guest" option for quick access
+- Mock authentication (always succeeds)
+
+### 📊 Dashboard Layout
+- Responsive sidebar navigation
+- Material Design toolbar with user profile
+- Clean, professional layout for mobile and desktop
+
+### 📈 Dashboard Overview
+- Today's wellness stats cards:
+  - Water Intake: Progress tracking with visual indicators
+  - Meditation: Session time tracking
+  - Sleep: Hours logged with quality indicators
+- Quick action cards for easy navigation
+- Interactive progress bars and statistics
+
+### ✅ Habits Tracking
+- List of daily wellness habits
+- Checkbox completion tracking
+- Visual progress indicators
+- Add/Edit/Delete functionality (UI ready)
+
+### 📝 Mood Journal
+- Mood tracking interface (placeholder)
+- Journal entry form (coming soon)
+- Previous entries display (planned)
+
+### 📊 Progress Analytics
+- Tabbed interface for different time periods
+- Chart.js integration ready (placeholder)
+- Weekly and monthly views (planned)
+
+## Technology Stack
+
+- **Framework**: Angular 20.0.0
+- **UI Library**: Angular Material 20.2.5
+- **Styling**: SCSS with custom Material theme
+- **Charts**: Chart.js & ng2-charts (ready for implementation)
+- **Routing**: Angular Router with guards
+- **Architecture**: Standalone components, reactive services
+
+## Setup Instructions
+
+### Prerequisites
+- Node.js (v18+ recommended)
+- npm or yarn
+- Angular CLI
+
+### Installation
+
+1. **Clone and navigate to the project**:
+   ```bash
+   cd webetar
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**:
+   ```bash
+   npm start
+   # or
+   ng serve
+   ```
+
+4. **Open your browser** and navigate to `http://localhost:4200`
 
 ## Development server
 
